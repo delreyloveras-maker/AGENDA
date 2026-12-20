@@ -1,0 +1,8 @@
+{
+  "name": "agenda-ia",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": false }
+}
