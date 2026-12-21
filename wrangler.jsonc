@@ -3,6 +3,27 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-12-20",
   "workers_dev": true,
-  "ai": { "binding": "AI" },
-  "observability": { "enabled": false }
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PUSH",
+        "class_name": "AgendaPush"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "push-v1",
+      "new_sqlite_classes": [
+        "AgendaPush"
+      ]
+    }
+  ],
+  "keep_vars": true
 }
