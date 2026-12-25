@@ -173,3 +173,17 @@ function importNavidad7(){
 
 installSchoolData();
  document.addEventListener('keydown',e=>{if(e.target.classList.contains('day')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}});render();scheduleSync();setInterval(updateFocus,1000);if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
+
+// Local calendar date, refreshed after midnight and on returning to the app.
+(function(){
+ const logo=document.getElementById('daily-logo'); if(!logo)return;
+ let timer;
+ function refreshLogo(){
+  const now=new Date();
+  document.getElementById('logo-weekday').textContent=now.toLocaleDateString('es-ES',{weekday:'long'});
+  document.getElementById('logo-day').textContent=now.getDate();
+  logo.setAttribute('aria-label',now.toLocaleDateString('es-ES',{dateStyle:'full'}));
+  clearTimeout(timer);const next=new Date(now);next.setHours(24,0,0,100);timer=setTimeout(refreshLogo,Math.max(100,next-now));
+ }
+ refreshLogo();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLogo()});window.addEventListener('pageshow',refreshLogo);window.addEventListener('focus',refreshLogo);
+})();
